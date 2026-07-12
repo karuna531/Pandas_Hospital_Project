@@ -88,3 +88,21 @@ Hospital_Project/
 │      DoctorSummary.xlsx
 
 │      DepartmentSummary.xlsx
+
+
+
+Import Libraries
+       ↓
+Prepare Data
+       ↓
+Create Figure (optional)
+       ↓
+Draw Chart
+       ↓
+Add Title
+       ↓
+Add Axis Labels
+       ↓
+Adjust Layout
+       ↓
+Show or Save

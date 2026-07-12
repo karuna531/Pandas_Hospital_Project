@@ -79,6 +79,77 @@ print("highest bill:", highest_bill_by_doctor)
 pivot = pd.pivot_table(  merged_data,  index="Department", columns="Month",  values="Bill", aggfunc="sum") 
 print(pivot.head())
 
+##✔ Which department earned the highest revenue?
+h_revenue =  merged_data.groupby("Department")["Bill"].sum()
+print("Highest revenue department:", h_revenue)
+max_dept =h_revenue.idxmax()
+max_revenue = h_revenue.max()
+print("Department with highest revenue:", max_dept, max_revenue )
+
+## Which doctor treated the most patients?
+most_patient_dr = merged_data.groupby("DoctorName")["PatientID"].count()
+print("Doctor treated the most patients:", most_patient_dr)
+max_dr = most_patient_dr.idxmax()
+max_patient_count = most_patient_dr.max()
+print("Doctor with most patients:", max_patient_count, max_dr)
+
+##Average patient age by department?
+avg_patient = merged_data.groupby("Department")["Age"].mean()
+avg_patient_dept = avg_patient.idxmax()
+avg_patient_age = avg_patient.max()
+print("Average patient age by department:", avg_patient_dept, avg_patient_age)
+
+## Which month had the highest revenue?
+h_rev = merged_data.groupby("Month")["Bill"].sum()
+h_rev_month = h_rev.idxmax()
+h_rev_amount = h_rev.max()
+print("Month with highest revenue:", h_rev_month, h_rev_amount)
+
+# Top 10 highest bills?
+top_10_highest_bills = merged_data.groupby("PatientID")["Bill"].sum().nlargest(10)
+print("Top 10 highest bills:", top_10_highest_bills)
 
 
+# Lowest revenue department?
+low_rev_department = merged_data.groupby("Department")["Bill"].sum().idxmin()
+low_rev_amount = merged_data.groupby("Department")["Bill"].sum().min()
+print("Department with lowest revenue:", low_rev_department, low_rev_amount)
 
+#  How many male/female patients?
+m_f_count = merged_data.groupby("Gender").size()
+print("Number of male patients:", m_f_count)
+
+# Revenue by gender?
+rev_by_gender = merged_data.groupby("Gender")["Bill"].sum()
+print("Revenue by gender:", rev_by_gender)
+
+
+# Average bill by month?
+avg_bill_by_month = merged_data.groupby("Month")["Bill"].mean()
+print("Average bill by month:", avg_bill_by_month)
+
+# Top10Patients.xlsx -Step 1: Find the top 10 patients with the highest total bills 
+# Converting Series  into a DataFrame and renaming it
+top_10_patients = top_10_highest_bills.reset_index()
+top_10_patients.columns = ["PatientID", "Total_Bill"]
+top_10_patients.to_excel("Output/Top10Patients.xlsx", index=False)
+
+
+# RevenueReport.xlsx
+revenue_report = h_rev.reset_index()
+revenue_report.columns = ["Month", "Total_Revenue"]
+revenue_report.to_excel("Output/RevenueReport.xlsx", index=False)
+
+# DepartmentReport.xlsx
+department_report = merged_data.groupby("Department").agg({"PatientID": "count", "Bill": "sum", "Age": "mean", "Gender": "count"}).reset_index() 
+department_report.columns = ["Department", "Total_Patients", "Total_Revenue", "Average_Age", "Gender_Count"]   
+department_report.to_excel("Output/DepartmentReport.xlsx", index=False)
+
+#doctor Report.xlsx
+doctor_report = merged_data.groupby("DoctorName").agg(
+    TotalPatients=("PatientID","count"),
+    Revenue=("Bill","sum"),
+    AverageBill=("Bill","mean")
+)
+doctor_report = doctor_report.reset_index()
+doctor_report.to_excel("Output/DoctorReport.xlsx", index=False)
