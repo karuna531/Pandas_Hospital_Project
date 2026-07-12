@@ -141,8 +141,14 @@ revenue_report.columns = ["Month", "Total_Revenue"]
 revenue_report.to_excel("Output/RevenueReport.xlsx", index=False)
 
 # DepartmentReport.xlsx
-department_report = merged_data.groupby("Department").agg({"PatientID": "count", "Bill": "sum", "Age": "mean", "Gender": "count"}).reset_index() 
-department_report.columns = ["Department", "Total_Patients", "Total_Revenue", "Average_Age", "Gender_Count"]   
+department_report = merged_data.groupby("Department").agg(
+    Total_Patients=("PatientID", "count"),
+    Total_Revenue=("Bill", "sum"),
+    Average_Age=("Age", "mean"),
+    Male=("Gender", lambda x: (x == "Male").sum()),
+    Female=("Gender", lambda x: (x == "Female").sum())
+).reset_index()
+department_report.columns = ["Department", "Total_Patients", "Total_Revenue", "Average_Age", "Male", "Female"]   
 department_report.to_excel("Output/DepartmentReport.xlsx", index=False)
 
 #doctor Report.xlsx
