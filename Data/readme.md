@@ -106,3 +106,13 @@ Add Axis Labels
 Adjust Layout
        ↓
 Show or Save
+
+
+Marker	Meaning
+o	Circle
+s	Square
+^	Triangle
+*	Star
+x	Cross
+D	Diamond
++	Plus
