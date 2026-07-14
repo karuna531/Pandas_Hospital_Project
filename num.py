@@ -103,3 +103,84 @@ print(new_arr_2d_)
 
 append_arr = np.append(arr_2d, [40,50,60,70,80,90])
 print(append_arr)
+
+"""
+concatination np.concatenation((aar1, arr2), axis =0)
+"""
+arrc1 = np.array(["apple", "ball"])
+arrc2 = np.array([1,3])
+concat_array = np.concatenate((arrc1, arrc2),axis = 0)
+print(concat_array)
+concat_array1 = np.stack((arrc1, arrc2), axis = 0)
+print(concat_array1)
+stack_h = np.hstack((arrc1, arrc2))
+print(stack_h)
+stack_v = np.vstack((arrc1, arrc2))
+print(stack_v)
+stack_depth = np.dstack((arrc1, arrc2))
+print(stack_depth)
+
+#  removing elements of array np.delete(array, index)
+print("delete function")
+new_arr = np.delete(stack_depth, 0)
+print(new_arr)
+new_2d_arr = np.delete(twod_array, 0, axis=0)
+print(new_2d_arr)
+
+# splitting.py
+print("split")
+aar = np.array([1,2,3,4,5,6,7,8,90,9])
+print(np.split(aar, 2))  # split equally only
+print(np.array_split(aar, 6)) # split in 6 parts
+print(np.split(aar,[2,5,3]))
+print(np.hsplit(aar,2))
+# print(np.vsplit(aar,2)) it is for 2d
+
+"""
+search np.where(arr==4)
+(arr%2==1)
+
+"""
+
+
+"""
+Broadcasting and visualization
+"""
+# without broadcasting
+
+price = ([103,222,453,564,342,132,879,999])
+discount = 10 #10 percent discount
+final_price = []
+for prices in price:
+    prices = prices - (prices*discount/100) 
+    final_price.append(prices)
+print("final price")
+print(final_price)
+
+# with broadcasting
+price1 = np.array([103,222,453,564,342,132,879,999])
+discount1 =10
+val1 = 2
+print("multipicication with 2", price1*val1)
+final_price  = price1 - (price1*discount/100)
+print(final_price)
+matrix = np.array([[1,2,3],[4,5,6]])
+vector = np.array([12,45,34])
+print(matrix + vector)
+print(matrix* vector)
+
+"""
+Handeling misssing values
+np.isnan
+np.nan_to_num()
+np.isinf() -- is infinite check garne
+"""
+bill = np.array([1000,34234, np.nan, 234, np.nan])
+print(bill)
+print(np.isnan(bill))
+print(sum(np.isnan(bill)))
+print(np.nan_to_num(bill))
+print("try", np.nan_to_num(bill, nan=1))
+result = bill/0
+print(np.isinf(result))
+
